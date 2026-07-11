@@ -7,3 +7,6 @@ dist/
 # scratch test artifacts (LocalLLM experiments, not part of the extension)
 suika.html
 tetris.html
+
+# local config memo (private LocalLLM endpoint details — keep out of the public repo)
+opencode-localllm-setup.md
