@@ -1,0 +1,8 @@
+.vscode/**
+src/**
+scripts/**
+node_modules/**
+media/opencode_gallery.svg
+tsconfig.json
+package-lock.json
+*.vsix

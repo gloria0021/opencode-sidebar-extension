@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.vsix
+*.log
+.DS_Store
+
+# scratch test artifacts (LocalLLM experiments, not part of the extension)
+suika.html
+tetris.html

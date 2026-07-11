@@ -1,0 +1,51 @@
+<svg width="128" height="128" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ocBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1712"/>
+      <stop offset="1" stop-color="#0b0906"/>
+    </linearGradient>
+    <linearGradient id="ocPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2119"/>
+      <stop offset="1" stop-color="#1d160f"/>
+    </linearGradient>
+    <linearGradient id="ocMark" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0" stop-color="#ffcf8f"/>
+      <stop offset="0.5" stop-color="#f5a623"/>
+      <stop offset="1" stop-color="#e0651b"/>
+    </linearGradient>
+    <radialGradient id="ocGlow" cx="0.72" cy="0.32" r="0.55">
+      <stop offset="0" stop-color="#f5a623" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#f5a623" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- app window -->
+  <rect x="0" y="0" width="24" height="24" rx="5.4" fill="url(#ocBg)"/>
+  <rect x="0" y="0" width="24" height="24" rx="5.4" fill="url(#ocGlow)"/>
+
+  <!-- main editor area: faint content lines -->
+  <g fill="#ffffff" fill-opacity="0.10">
+    <rect x="3.4" y="7.6" width="7.8" height="1.15" rx="0.57"/>
+    <rect x="3.4" y="11" width="6.1" height="1.15" rx="0.57"/>
+    <rect x="3.4" y="14.4" width="7.2" height="1.15" rx="0.57"/>
+  </g>
+
+  <!-- secondary sidebar panel (right column) -->
+  <rect x="13.1" y="3.2" width="7.7" height="17.6" rx="1.9" fill="url(#ocPanel)"/>
+  <rect x="13.1" y="3.2" width="7.7" height="17.6" rx="1.9" fill="none" stroke="#f5a623" stroke-opacity="0.22" stroke-width="0.35"/>
+
+  <!-- opencode terminal prompt inside the sidebar -->
+  <g transform="translate(14.35 6.4)">
+    <path d="M0.55 1.15L2.7 3.05L0.55 4.95" fill="none" stroke="url(#ocMark)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3.55 4.9H6.35" fill="none" stroke="url(#ocMark)" stroke-width="1.15" stroke-linecap="round"/>
+  </g>
+
+  <!-- sidebar list items under the prompt -->
+  <g fill="#f5a623" fill-opacity="0.28">
+    <rect x="14.5" y="13.6" width="4.8" height="1.05" rx="0.52"/>
+    <rect x="14.5" y="15.9" width="4.8" height="1.05" rx="0.52"/>
+    <rect x="14.5" y="18.2" width="3.2" height="1.05" rx="0.52"/>
+  </g>
+
+  <rect x="0.5" y="0.5" width="23" height="23" rx="4.9" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>

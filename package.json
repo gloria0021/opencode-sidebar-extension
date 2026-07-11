@@ -1,0 +1,113 @@
+{
+  "name": "opencode-sidebar-extension",
+  "displayName": "opencode in Sidebar",
+  "description": "Run the opencode CLI inside the VS Code secondary side bar.",
+  "version": "0.1.0",
+  "icon": "media/icon.png",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gloria0021/opencode-sidebar-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gloria0021/opencode-sidebar-extension/issues"
+  },
+  "homepage": "https://github.com/gloria0021/opencode-sidebar-extension#readme",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:opencodeSidebar.launcher"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "opencodeSidebar.focus",
+        "title": "opencode Sidebar: Open Side Bar"
+      },
+      {
+        "command": "opencodeSidebar.openOpencode",
+        "title": "opencode Sidebar: Restart opencode CLI",
+        "icon": "$(refresh)"
+      }
+    ],
+    "configuration": {
+      "title": "opencode Sidebar",
+      "properties": {
+        "opencodeSidebar.command": {
+          "type": "string",
+          "default": "opencode",
+          "description": "Command or executable path used to start opencode."
+        },
+        "opencodeSidebar.args": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Arguments passed to the opencode command when creating a new terminal session."
+        },
+        "opencodeSidebar.continueLatest": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start opencode with --continue to resume the last session."
+        }
+      }
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "opencode-sidebar",
+          "title": "OPENCODE",
+          "icon": "media/opencode_icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "opencode-sidebar": [
+        {
+          "id": "opencodeSidebar.launcher",
+          "name": "opencode",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "opencodeSidebar.focus"
+        },
+        {
+          "command": "opencodeSidebar.openOpencode"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "opencodeSidebar.openOpencode",
+          "when": "view == opencodeSidebar.launcher",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "icon": "node scripts/render-icon.js",
+    "package": "vsce package --no-dependencies",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.1.0",
+    "@types/vscode": "^1.92.0",
+    "@vscode/vsce": "^3.9.2",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "typescript": "^5.5.4"
+  }
+}
